@@ -46,7 +46,7 @@ function PostsLists() {
             {loading ? (
               // LOADING
               <div className="text-center">
-                <OrbitProgress variant="track-disc" color="#fde002" size="medium" text="loading" size="small" textColor="" />
+                <OrbitProgress variant="track-disc" color="#fde002" text="loading" size="small" textColor="" />
               </div>
             ) : posts.length === 0 ? (
               <p className='text-white text-3xl'>No Posts Yet....</p>
