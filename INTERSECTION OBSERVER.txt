@@ -1,0 +1,66 @@
+INTERSECTION OBSERVER 
+ ============================================ PART 1 =======================================
+
+(JS)
+const section = document.querySelector("#my-work")
+const observer = new IntersectionObserver((entries) => {
+	if(entries[0].isIntersecting) {
+		entries[0].target.classList.add("show")
+	} else {
+		entries[0].target.classList.remove("show")
+	}
+}, {})
+
+observer.observe(section)
+
+
+(CSS)
+#my-work img{
+	scale: 0;
+	opacity: 0;
+	transform: rotate(-180deg);
+	transition: 800ms ease;
+	transition-delay: 300ms;
+}
+
+#my-work img:first-child {
+	transition-delay: 100ms;
+}
+
+#my-work.show img{
+	scale:1;
+	transform: rotate(0);
+	opacity: 1
+}
+
+
+ ============================================ PART 2 =======================================
+
+(JS)
+const section = document.querySelector('#my-work')
+const images = document.querySelectorAll('#my-work img')
+const observer = new IntersectionObserver((entries) => {
+
+	entries.foreach(entry => {
+		if(entry.isIntersecting) {
+			entry.target.classList.add("show");
+		} else {
+			entry.target.classList.remove("show");
+		}
+		
+	})
+},	
+{
+	// threshold: 0 or 1,
+	rootMargin: "0px 0px -400px 400px"
+})
+images.forEach(img => observer.observe(img));
+
+
+
+
+
+
+
+
+
