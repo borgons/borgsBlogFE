@@ -1,6 +1,6 @@
 import type { Post } from "./type"
 
-const BASE = 'http://localhost:3001/posts';
+const BASE = 'https://borgsblog.onrender.com/posts';
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
     const res = await fetch(url, {
